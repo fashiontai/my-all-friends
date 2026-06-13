@@ -1,0 +1,24 @@
+{
+  "name": "@my-all-friends/auth",
+  "type": "module",
+  "exports": {
+    ".": {
+      "default": "./src/index.ts"
+    },
+    "./*": {
+      "default": "./src/*.ts"
+    }
+  },
+  "scripts": {},
+  "dependencies": {
+    "@my-all-friends/db": "workspace:*",
+    "@my-all-friends/env": "workspace:*",
+    "better-auth": "catalog:",
+    "dotenv": "catalog:",
+    "zod": "catalog:"
+  },
+  "devDependencies": {
+    "@my-all-friends/config": "workspace:*",
+    "typescript": "catalog:"
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "name": "my-all-friends",
+  "private": true,
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "type": "module",
+  "scripts": {
+    "dev": "turbo dev",
+    "build": "turbo build",
+    "check-types": "turbo check-types",
+    "dev:web": "turbo -F web dev",
+    "dev:server": "turbo -F server dev",
+    "db:push": "turbo -F @my-all-friends/db db:push",
+    "db:studio": "turbo -F @my-all-friends/db db:studio",
+    "db:generate": "turbo -F @my-all-friends/db db:generate",
+    "db:migrate": "turbo -F @my-all-friends/db db:migrate",
+    "check": "ultracite check",
+    "fix": "ultracite fix",
+    "prepare": "husky"
+  },
+  "dependencies": {
+    "@my-all-friends/env": "workspace:*",
+    "dotenv": "catalog:",
+    "zod": "catalog:"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.4.16",
+    "@my-all-friends/config": "workspace:*",
+    "@types/node": "^22.13.14",
+    "husky": "latest",
+    "turbo": "^2.9.16",
+    "typescript": "catalog:",
+    "ultracite": "7.8.3"
+  },
+  "packageManager": "pnpm@10.34.3"
+}
