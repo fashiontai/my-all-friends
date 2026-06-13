@@ -1,3 +1,7 @@
+# my-all-friends
+
+基于 Better-T-Stack 的全栈 TypeScript monorepo：React Router + Hono + tRPC + Drizzle/PostgreSQL + Better-Auth，由 Turborepo 编排。
+
 # Ultracite Code Standards
 
 This project uses **Ultracite**, a zero-config preset that enforces strict code quality standards through automated formatting and linting.
@@ -124,3 +128,15 @@ Biome's linter will catch most issues automatically. Focus your attention on:
 ---
 
 Most formatting and common issues are automatically fixed by Biome. Run `pnpm dlx ultracite fix` before committing to ensure compliance.
+
+---
+
+## 规则
+
+@rules/coding-style.md
+@rules/testing.md
+@rules/security.md
+@rules/git-workflow.md
+@rules/frontend.md
+@rules/backend-api.md
+@rules/database.md

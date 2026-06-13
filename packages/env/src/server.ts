@@ -3,14 +3,20 @@ import { createEnv } from "@t3-oss/env-core";
 import { z } from "zod";
 
 export const env = createEnv({
-  server: {
-    DATABASE_URL: z.string().min(1),
-    BETTER_AUTH_SECRET: z.string().min(32),
-    BETTER_AUTH_URL: z.url(),
-    CORS_ORIGIN: z.url(),
-    NODE_ENV: z.enum(["development", "production", "test"]).default("development"),
-  },
-  runtimeEnv: process.env,
-  skipValidation: !!process.env.SKIP_ENV_VALIDATION,
-  emptyStringAsUndefined: true,
+	server: {
+		DATABASE_URL: z.string().min(1),
+		BETTER_AUTH_SECRET: z.string().min(32),
+		BETTER_AUTH_URL: z.url(),
+		CORS_ORIGIN: z.url(),
+		NODE_ENV: z
+			.enum(["development", "production", "test"])
+			.default("development"),
+		// 简化存储：上传文件落地目录（相对 apps/server 工作目录）
+		UPLOAD_DIR: z.string().min(1).default("uploads"),
+		// AI 视频总结所用 Anthropic API Key（video-comment feature）
+		ANTHROPIC_API_KEY: z.string().min(1).optional(),
+	},
+	runtimeEnv: process.env,
+	skipValidation: !!process.env.SKIP_ENV_VALIDATION,
+	emptyStringAsUndefined: true,
 });

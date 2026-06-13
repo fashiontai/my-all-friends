@@ -18,6 +18,7 @@
     "db:migrate": "turbo -F @my-all-friends/db db:migrate",
     "check": "ultracite check",
     "fix": "ultracite fix",
+    "test": "turbo test",
     "prepare": "husky"
   },
   "dependencies": {

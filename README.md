@@ -18,6 +18,16 @@ This project was created with [Better-T-Stack](https://github.com/AmanVarshney01
 - **Biome** - Linting and formatting
 - **Husky** - Git hooks for code quality
 
+## 业务功能（my-all-frineds）
+
+- **账号**：邮箱注册/登录、手机号验证码登录、手机号找回密码（开发期短信走 Mock，验证码打印到服务端控制台）。
+- **视频**：上传生活视频（简化本地存储），设置可见范围（全部 / 指定人 / 仅自己）；按权限浏览与播放；评论与回复；基于语音转写的 Claude AI 总结（需接入 ASR + 配置 `ANTHROPIC_API_KEY`）。
+- **个人中心**：修改头像/昵称；上传视频获积分；按积分计算活跃度等级。
+- **分享**：发布图文心得，分享给他人并获积分（去重防刷）。
+
+> 需求与开发规格见 `specs/`（`PLAN.md` 切分索引、各 feature 的 requirements/design/tasks、`LESSONS.md`、`CHANGELOG.md`）。
+> 运行期前需配置 `apps/server/.env` 并执行 `pnpm db:migrate`。
+
 ## Getting Started
 
 First, install the dependencies:

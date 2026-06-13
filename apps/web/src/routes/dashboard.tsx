@@ -1,31 +1,22 @@
 import { useQuery } from "@tanstack/react-query";
-import { useEffect, useState } from "react";
-import { useNavigate } from "react-router";
 
-import { authClient } from "@/lib/auth-client";
+import { useRequireAuth } from "@/lib/use-require-auth";
 import { trpc } from "@/utils/trpc";
 
 export default function Dashboard() {
-  const { data: session, isPending } = authClient.useSession();
-  const navigate = useNavigate();
+	const { session, isPending } = useRequireAuth();
 
-  const privateData = useQuery(trpc.privateData.queryOptions());
+	const privateData = useQuery(trpc.privateData.queryOptions());
 
-  useEffect(() => {
-    if (!session && !isPending) {
-      navigate("/login");
-    }
-  }, [session, isPending, navigate]);
+	if (isPending || !session) {
+		return <div>Loading...</div>;
+	}
 
-  if (isPending) {
-    return <div>Loading...</div>;
-  }
-
-  return (
-    <div>
-      <h1>Dashboard</h1>
-      <p>Welcome {session?.user.name}</p>
-      <p>API: {privateData.data?.message}</p>
-    </div>
-  );
+	return (
+		<div>
+			<h1>Dashboard</h1>
+			<p>Welcome {session.user.name}</p>
+			<p>API: {privateData.data?.message}</p>
+		</div>
+	);
 }

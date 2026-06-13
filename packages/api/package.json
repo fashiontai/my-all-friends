@@ -9,8 +9,11 @@
       "default": "./src/*.ts"
     }
   },
-  "scripts": {},
+  "scripts": {
+    "test": "vitest run"
+  },
   "dependencies": {
+    "@anthropic-ai/sdk": "^0.104.1",
     "@my-all-friends/auth": "workspace:*",
     "@my-all-friends/db": "workspace:*",
     "@my-all-friends/env": "workspace:*",
@@ -24,6 +27,7 @@
   "devDependencies": {
     "@my-all-friends/config": "workspace:*",
     "hono": "catalog:",
-    "typescript": "catalog:"
+    "typescript": "catalog:",
+    "vitest": "^3.2.4"
   }
 }

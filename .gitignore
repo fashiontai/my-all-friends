@@ -8,8 +8,12 @@ dist
 build
 *.tsbuildinfo
 
+# Uploaded media (简化本地存储，勿入库)
+apps/server/uploads/
+
 # Generated files
 apps/web/src/routeTree.gen.ts
+apps/web/.react-router/
 
 # Environment variables
 .env
